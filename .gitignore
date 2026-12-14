@@ -1,0 +1,17 @@
+node_modules/
+dist/
+tsconfig.tsbuildinfo
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.env
+.env.*
+/output/playwright/
+/output/refs/
+/output/__pycache__/
+/output/maps/
+/output/ron.js
+/output/flavian.json
+/output/restored.json
+/output/originalR8.jpg

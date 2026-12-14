@@ -1,0 +1,285 @@
+.studio.page-nft{overflow:hidden;background:#100e0b}
+.studio.page-nft:before{content:"";position:absolute;inset:-1%;background:url(/assets/ediciones/museo.png) center/cover;filter:blur(5px) saturate(.64) brightness(.53);z-index:-1}
+.studio.page-nft .folioMain{background:linear-gradient(#100e0c65,transparent 50%,#08070680)}
+.page-nft .folioHead{background:linear-gradient(#151411fa,#171512ed)}
+.page-nft .logotype small{color:#dbb97e;letter-spacing:.23em}
+.page-nft .albumView{align-items:center;gap:1em;padding:1.55em 0;flex:none}
+.page-nft .bookStand{width:100%;padding:0 10.1em 0 3.25em}
+.page-nft .book{background:url(/assets/ediciones/cuero.png) center/100% 100% no-repeat;aspect-ratio:1.51;box-shadow:0 1.6em 2.8em #000d}
+.page-nft .leaves{inset:8.6% 10.7% 13.4%}
+.page-nft .leaf{min-height:0;min-width:0;padding:0 2.1em;background:none;box-shadow:none;border:0}
+.page-nft .leaf:before,.page-nft .leaf:after{display:none}
+.page-nft .leaf header{width:90%;padding:.32em 0 .58em;background:none;border:0;border-bottom:1px solid #b5996059;border-radius:0;position:relative}
+.page-nft .leaf header:after,.page-nft .crest:before,.page-nft .crest:after{content:"";position:absolute}
+.page-nft .leaf header:after{bottom:-.24em;left:49%;width:.46em;height:.46em;background:#d7b574;transform:rotate(45deg);box-shadow:0 0 0 .34em #25231f}
+.page-nft .leaf h2{color:#eed19c;letter-spacing:.025em;font:500 1.34em var(--roman)}
+.page-nft .leaf header p{letter-spacing:.12em;font-size:.81em}
+.page-nft .sockets{position:relative;gap:.65em 2mm;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:1.1em}
+.page-nft .folioDivider{
+  position:absolute;inset:50% 4% auto;transform:translateY(-50%);
+  display:flex;align-items:center;gap:.4em;color:#d6b477;pointer-events:none;
+}
+.page-nft .folioDivider:before,.page-nft .folioDivider:after{
+  content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#be975c66 24%,#dfbd80bb);
+}
+.page-nft .folioDivider:after{transform:scaleX(-1)}
+.harq .page-nft .folioDivider svg{width:3.4em!important;height:auto!important;stroke-width:1!important}
+.page-nft .sockets button{gap:.42em}
+.page-nft .sockets button>span{font-size:.77em;letter-spacing:.07em;color:#e1c89b}
+.page-nft .socket{aspect-ratio:.674;height:calc(100% - 1.35em);border-radius:.46em;box-shadow:0 .45em .78em #000a,0 0 0 .22em #09080675;border-color:#97815a}
+.page-nft .socket .portrait{position:absolute;inset:.5%;width:99%;height:99%;border-radius:.23em;aspect-ratio:auto!important}
+.page-nft .socket.empty{box-shadow:inset 0 .22em .55em #0008;background:#08070650;border:1px solid #c6a57555}
+
+.page-nft .bookmarks{
+  z-index:2;right:-8.5%;width:13.6%;height:81%;top:9.5%;gap:.85%;
+  filter:drop-shadow(.15em .24em .2em #070300de);
+}
+.page-nft .bookmarks button{
+  position:relative;flex:1;height:auto;min-height:0;font-size:1em;padding:0 6% 0 15%;
+  border-radius:0 .5em .5em 0;border:1px solid #aa8552;border-left:none;color:#402913;
+  text-transform:none;background:var(--grain),linear-gradient(90deg,#2c1400b8,transparent 19%),
+    linear-gradient(170deg,#af8854,#f2dfb6 48%,#c7a576);
+  box-shadow:inset 0 1px #fff3cc,inset 0 -.16em .28em #6b380e73,0 .2em .4em #08040099;
+  transition:transform .26s,box-shadow .3s;
+}
+.page-nft .bookmarks button:before{
+  content:"";position:absolute;inset:.21em .24em .21em 0;border:1px solid #80512461;border-left:0;border-radius:inherit
+}
+.page-nft .bookmarks button:hover{transform:translateX(.35em)}
+.page-nft .bookmarks button[aria-pressed=true]{
+  transform:translateX(.9em);color:#ffe5ad;border-color:#efcf90;
+  background:var(--grain),linear-gradient(105deg,#100805,#583421 40%,#321a11 84%,#724224);
+  box-shadow:inset 0 .11em #ab854b,inset 0 -.14em #170c05,0 .32em .64em #000a,0 0 .62em #ffbf542b;
+}
+.page-nft .bookmarks button[aria-pressed=true]:before{border-color:#d5a862}
+.page-nft .bookmarks button[aria-pressed=true]:after{
+  content:"";position:absolute;right:.12em;width:.47em;height:.47em;transform:rotate(45deg);
+  background:linear-gradient(135deg,#fff5c3,#bd873e);box-shadow:0 0 .5em #ffb84e;
+}
+.page-nft .bookmarks b{font:400 1.06em/1.1 var(--book)}
+.page-nft .bookmarks small{font:italic .86em/1.1 var(--book);display:flex;align-items:center;gap:.44em}
+.page-nft .bookmarks small:before,.page-nft .bookmarks small:after{content:'';width:1.55em;height:1px;background:currentColor;opacity:.38}
+.page-nft .turn{width:2.6em}
+.page-nft .turn.next{right:-.82em}
+.page-nft .albumIndex{background:var(--grain),linear-gradient(145deg,#28221bf7,#12100ff7 65%,#211b14fa);padding:2.55em 1.88em;box-shadow:0 1.1em 2.7em #0009,inset 0 0 2em #120f0a;border-color:#b6955a}
+.page-nft .crest{color:#e4c387;margin:0 auto .86em;position:relative;padding:0;border:none}
+.page-nft .crest svg.lucide{width:2.8em!important;height:2.8em!important;stroke-width:1.15}
+.page-nft .crest:before,.page-nft .crest:after{top:48%;width:31%;height:1px;left:2%;background:linear-gradient(90deg,transparent,#ae8c52)}
+.page-nft .crest:after{left:auto;right:2%;transform:rotate(180deg)}
+.page-nft .albumIndex h1{font:500 1.32em var(--roman);color:#f0d7a4;padding-bottom:.9em}
+.page-nft .totals{padding:1em 0 1.3em;border-block:1px solid #b6975c59;text-transform:uppercase;letter-spacing:.08em;color:#d8c49c;font-size:.95em}
+.page-nft .totals strong{font:500 2em var(--roman);margin-right:.16em}
+.page-nft .totals b{float:right;font-weight:550;color:#f8deb4}
+.page-nft .albumIndex h3{letter-spacing:.16em;font-weight:500;font-size:.84em;margin:1.75em 0 1.1em}
+.page-nft .crest strong{font:500 3.25em/1 var(--roman);-webkit-text-stroke:.015em;background:linear-gradient(#fff0bd,#c39455);color:transparent;background-clip:text}
+.page-nft .albumIndex nav button,.page-nft .albumIndex nav button:is(:hover,[aria-current=true]){
+ border:0;background:none;box-shadow:none;border-radius:0}
+.page-nft .albumIndex nav button{display:flex;align-items:center;justify-content:space-between;padding:.49em .74em .49em 2.45em}
+.page-nft .albumIndex nav button:before{top:50%;transform:translateY(-50%);left:.69em;width:.71em;height:.71em;transition:box-shadow .3s}
+.page-nft .albumIndex nav:before{inset-block:5%}
+.page-nft .albumIndex nav button[aria-current=true]:before{background:radial-gradient(circle at 38% 30%,#fffde0,#ffdc89 45%,#b98133);border-color:#ffe8a6;box-shadow:0 0 0 .19em #49321e,0 0 0 .25em #eac57f,0 0 1.2em .46em #ffc15caf}
+.page-nft .albumIndex nav b{font:400 1.17em/1.26 var(--book);transition:transform .24s}
+.page-nft .albumIndex nav button:hover b{transform:translateX(.17em)}
+.page-nft .albumIndex nav small{color:#d5b985;letter-spacing:.12em;font-size:.92em;font-variant-numeric:tabular-nums}
+.page-nft .sockets button>span{display:flex;gap:.72em;line-height:1.35;align-items:center;letter-spacing:.09em;font-size:.79em}
+.page-nft .sockets em{width:.42em;height:.42em;background:#d6b77c;transform:rotate(45deg)}
+.page-nft .socket{height:calc(100% - 1.6em);padding:0;box-shadow:0 .35em .65em #000b,0 0 0 .17em #100e0c}
+.page-nft .socket .portrait{inset:1.1% 1.5%;width:97%;height:97%}
+.page-nft .sockets button:hover .socket{border-color:#ffdf98;box-shadow:0 .65em 1em #000b,0 0 .75em #d9b47942}
+@media(min-width:1051px){.page-nft.studio{--u:min(.0746vw,.136dvh)}}
+@media(max-width:1050px) and (orientation:portrait),(max-width:760px){
+.page-nft .albumView{gap:2.3em}
+.page-nft .albumIndex{width:100%;padding:1.6em}
+.page-nft .albumIndex .crest,.page-nft .albumIndex h3{display:none}
+.page-nft .albumIndex .totals{text-align:center;padding:.5em 0}
+.page-nft .totals strong{font-size:1.2em}
+.page-nft .totals span{margin-left:1em}
+.page-nft .albumIndex nav button{flex-direction:column;justify-content:flex-start;padding:.75em .2em;text-align:center;gap:.65em}
+.page-nft .albumIndex nav button:before{display:block!important;position:static;transform:none}
+.page-nft .albumIndex nav b{font-size:1em}
+.page-nft .albumIndex .crest{display:grid;margin-bottom:.3em;font-size:.65em}
+}
+@media(max-width:540px){
+.page-nft .bookStand{padding:0 4.5em 4em}
+.page-nft .book{aspect-ratio:auto;background:none}
+.page-nft .leaves{inset:auto;gap:2em}
+.page-nft .leaf{margin:0;height:58em;padding:5em 5.3em 7.8em;background:url(/assets/ediciones/cuero.png) left center/200% 100% no-repeat}
+.page-nft .leaf:nth-child(2){background-position:right center}
+.page-nft .sockets button>span{font-size:1.01em;gap:.45em}
+.page-nft .albumIndex nav b{max-width:7em}
+
+.page-nft .socket{height:calc(100% - 1.8em)}
+.page-nft .leaf header p{font-size:1.06em}
+.page-nft .turn{width:4.5em}
+.page-nft .albumIndex nav{gap:.25em}
+}
+.page-nft .crest{display:grid;place-items:center}
+.page-nft .leaf:first-child{padding-inline:0 1.65em}
+.page-nft .leaf:last-child{padding-inline:1.65em 0}
+.page-nft .socket canvas{display:block;width:100%;height:100%}
+@media(max-width:540px){
+.page-nft .leaf:first-child{padding-inline:21.4% 4%}
+.page-nft .leaf:last-child{padding-inline:4% 21.4%}
+.page-nft .leaf header h2{font-size:1.55em}
+.page-nft .albumIndex nav button{font-size:1em}
+}
+/* Same print format for every design. */
+.studio .offers .seeCard,.studio .offers .seeCard .portrait{aspect-ratio:13/20; padding:0}
+.studio .offers .seeCard .portrait{height:100%;width:100%;overflow:hidden;border-radius:.32em}
+.studio .offers .seeCard canvas{display:block;width:100%;height:100%}
+.page-nft .sockets button{container-type:size}
+.page-nft .sockets .socket{
+  flex:none;box-sizing:border-box;width:min(100cqw,calc((100cqh - 1.65em)*.65));
+  height:auto;aspect-ratio:13/20;padding:0;overflow:visible;
+}
+.page-nft .sockets .socket .portrait{inset:0;width:100%;height:100%;border-radius:inherit;overflow:hidden}
+.page-nft .sockets button:hover .socket,.studio .offers .seeCard:hover{transform:none}
+.page-nft .sockets button>span{white-space:nowrap;letter-spacing:.055em;font-size:min(.79em,6cqw)}
+.page-nft .book .leaf{animation:none}
+.page-nft .book .leaves{perspective:120em}
+.page-nft .book .outgoing{pointer-events:none;z-index:1;animation:retireSpread .76s steps(1,end) forwards}
+@keyframes retireSpread{50%,100%{visibility:hidden}}
+.page-nft .book[data-turn] .leaf{backface-visibility:hidden}
+.page-nft .book[data-turn=forward] .outgoing .leaf:last-child,
+.page-nft .book[data-turn=backward] .outgoing .leaf:first-child{
+  animation:liftPage .38s cubic-bezier(.44,0,.81,.56) forwards;
+}
+.page-nft .book[data-turn=forward] .current .leaf:first-child,
+.page-nft .book[data-turn=backward] .current .leaf:last-child{
+  animation:liftPage .38s cubic-bezier(.44,0,.81,.56) .38s reverse both;
+}
+.page-nft .book .leaf:first-child{--edge:89.99deg;--shade:90deg;--pos:13.19%;--left:-8%;--right:0}
+.page-nft .book .leaf:last-child{--edge:-89.99deg;--shade:270deg;--pos:86.81%;--left:0;--right:-8%}
+@keyframes liftPage{
+  from{transform:rotateY(0);filter:brightness(1)}
+  60%{filter:brightness(.91)}
+  to{transform:rotateY(var(--edge));filter:brightness(.48)}
+}
+@media(min-width:541px){
+ .page-nft .book[data-turn] .leaf:before{
+   content:"";display:block;position:absolute;inset:-5.5% var(--right) -7% var(--left);z-index:-1;
+   background:url(/assets/ediciones/cuero.png) var(--pos) 35.27% / 235.6% 113.96% no-repeat;
+ }
+ .page-nft .book[data-turn] .leaf{isolation:isolate}
+ .page-nft .book[data-turn=forward] .outgoing .leaf:first-child:before,
+ .page-nft .book[data-turn=backward] .outgoing .leaf:last-child:before{display:none}
+ .page-nft .book[data-turn=forward] .outgoing .leaf:last-child:after,
+ .page-nft .book[data-turn=backward] .outgoing .leaf:first-child:after,
+ .page-nft .book[data-turn=forward] .current .leaf:first-child:after,
+ .page-nft .book[data-turn=backward] .current .leaf:last-child:after{
+   display:block;content:"";position:absolute;inset:-5.5% var(--right) -7% var(--left);pointer-events:none;
+   background:linear-gradient(var(--shade),#0003,transparent 24%,#ffe4ae24 68%,#0007);
+   animation:pageSheen .76s ease both;
+ }
+}
+@keyframes pageSheen{0%,100%{opacity:0}50%{opacity:1}}
+@media(max-width:540px){
+ .page-nft .book .leaves.outgoing{position:absolute;inset:0}
+ .page-nft .book[data-turn] .outgoing .leaf{animation:liftPage .38s ease-in forwards}
+ .page-nft .book[data-turn] .current .leaf{animation:liftPage .38s ease-in .38s reverse both}
+ .page-nft .sockets button>span{font-size:min(1em,6cqw)}
+ .page-nft .sockets .socket{width:min(100cqw,calc((100cqh - 1.95em)*.65))}
+}
+.page-nft .book .socket.empty{
+  opacity:1;margin:0;color:#6b563d;border:1px solid #211b17;
+  background:var(--grain),radial-gradient(ellipse at 55% 32%,#211e1d,#141213 78%,#0a0909);
+  box-shadow:inset .11em .25em .6em #000e,inset 0 0 1.2em #0302039c,0 .07em .065em #97785394,0 -.1em .1em #090807;
+  transition:color .35s,box-shadow .3s;
+}
+.page-nft .book .socket.empty:before{
+  content:'';position:absolute;inset:4% 5.7%;border-radius:.26em;
+  border:1px solid #55422c5c;box-shadow:0 .06em .02em #ffffff0a;
+}
+.page-nft .book .socket.empty:hover{color:#dbba84;box-shadow:inset 0 .3em .6em #000,0 0 0 1px #ae8b53}
+.harq .studio .socket .houseMark{width:66%!important;height:auto!important;filter:drop-shadow(0 -.1em .05em #000) drop-shadow(0 .07em #ffdeb824)}
+.page-nft .sockets button>span{font:500 min(.72em,6.53cqw)/1.3 var(--roman);gap:.5em;letter-spacing:0}
+@media(min-width:1051px){
+  .page-nft.studio{--u:min(.0746vw,.146dvh)}
+  .page-nft .albumView{padding:3.65em 0 1.4em}
+}
+@media(max-width:1050px) and (orientation:portrait),(max-width:760px){
+  .page-nft .albumIndex nav{display:grid;grid-template-columns:repeat(5,1fr);margin:0;gap:.4em}
+  .page-nft .albumIndex nav button{gap:.35em;padding:.35em 0}
+  .page-nft .albumIndex nav b{font-size:.92em;word-break:normal}
+}
+@media(max-width:540px){
+  .page-nft .albumIndex nav{grid-template-columns:repeat(2,1fr)}
+  .page-nft .albumIndex nav button{flex-direction:row;gap:1em;padding:.6em 1.2em}
+  .page-nft .albumIndex nav b{max-width:none;font-size:1.22em}
+  .page-nft .turn.next{right:0}
+}
+.page-nft .albumIndex{
+  border-radius:.78em;padding-block:1.7em;outline-offset:-.48em;
+  box-shadow:0 1em 2em #000b,inset .12em .14em .07em #e9c78b99,inset -.14em -.16em .08em #120a04,
+    inset 0 0 0 .31em #654b2c,inset 0 0 0 .38em #120b07,inset 0 0 2em .48em #080503;
+}
+.page-nft .crest strong{
+  display:grid;place-items:center;width:1.62em;aspect-ratio:1;font-size:2.34em;border-radius:50%;
+  border:1px solid #f3d599;box-shadow:0 0 0 .08em #21160d,0 0 0 .11em #af8548,0 .15em .29em #090604,inset 0 .09em .2em #0009;
+}
+.page-nft .albumIndex nav button{padding-block:.38em}
+.page-nft .albumIndex nav button[aria-current=true]{
+  background:linear-gradient(90deg,#bd84422b,transparent);color:#ffe5b5;border-radius:1em .2em .2em 1em;
+}
+.page-nft .albumIndex nav button[aria-current=true]:before{box-shadow:0 0 0 .18em #49321e,0 0 0 .24em #eac57f,0 0 .8em .16em #ffc15c80}
+.page-nft .sockets button>span{
+  flex-direction:column;justify-content:center;height:2.05em;gap:.14em;
+  font:400 min(1.02em,10cqw)/1 var(--book);letter-spacing:.015em;color:#f6dfb4;text-transform:none;
+}
+.page-nft .sockets button>span small{font:400 .64em/1.1 var(--roman);letter-spacing:.08em;color:#cbb28a}
+.page-nft .sockets .socket{width:min(100cqw,calc((100cqh - 2.85em)*.65))}
+.page-nft .medalTray{
+  flex:1;width:100%;display:grid;min-height:0;margin:1.1em 0 .45em;
+  grid-template:repeat(5,minmax(0,1fr))/repeat(5,minmax(0,1fr));
+}
+.page-nft .medalTray .medalSlot{
+  display:grid;place-items:center;min-height:0;container-type:size;padding:0;
+  background:none;border:none;box-shadow:none;font-size:1em;
+}
+.medalSlot .recess{
+  width:min(84cqw,83cqh);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  position:relative;color:#a89371aa;font:400 min(16cqw,16cqh) var(--roman);letter-spacing:.07em;
+  background:var(--grain),radial-gradient(ellipse at 52% 85%,#28221b,#151311 70%);
+  box-shadow:inset 0 .36em .62em #030201ed,inset 0 0 0 .12em #100d0b,0 -.1em .12em #060403,0 .11em .1em #806643;
+  text-shadow:0 -1px 1px #000;
+}
+.recess:before{content:'';position:absolute;inset:7%;border-radius:50%;border:1px solid #97774936}
+.goldRelief{
+  display:block;position:absolute;inset:3%;border-radius:50%;
+  background:url(/assets/ediciones/medallas.png) no-repeat;background-size:206% 203%;
+  box-shadow:0 .09em .27em #000,0 0 0 1px #221609;overflow:hidden;
+  transition:transform .28s,filter .28s;
+}
+[data-owned=false] .goldRelief{filter:grayscale(.85) brightness(.46)}
+.medalTray button:is(:hover,:focus-visible) .goldRelief{transform:translateY(-3%) scale(1.055)}
+.goldRelief:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffefb965,transparent 70%);transform:translateX(-110%)}
+@media(prefers-reduced-motion:no-preference){
+ .medalTray button:is(:hover,:focus-visible) .goldRelief:after,.medalCase[open] .goldRelief:after{transform:translateX(110%);transition:transform .86s}
+}
+.medalRange{display:flex;align-items:center;gap:1em;font:.83em var(--roman);letter-spacing:.15em;color:#d9bd87}
+.medalRange:before,.medalRange:after{content:'';height:1px;width:7em;background:linear-gradient(90deg,transparent,#ae8653)}
+.medalRange:after{transform:rotate(180deg)}
+.page-nft .medalCase{
+  position:fixed;inset:0;margin:auto;padding:0;border:1px solid #ba935b;border-radius:12px;
+  color:#efd3a1;background:var(--grain),radial-gradient(ellipse at 50% 40%,#49301c,#181411 68%);
+  width:min(92vw,460px,77dvh);max-height:94dvh;text-align:center;box-shadow:0 24px 80px #000;
+  font-size:clamp(12px,min(3.6vw,2.4dvh),17px);
+}
+.medalCase::backdrop{background:#080604ba;backdrop-filter:blur(6px)}
+.medalCase article{margin:5px;border:1px solid #94703f77;border-radius:7px;padding:2em .5em}
+.medalCase .closeMedal{position:absolute;top:10px;right:10px;width:36px;height:36px}
+.medalCase small,.medalCase .medalCard{font:400 .82em var(--roman);letter-spacing:.12em}
+.medalCase article>div{position:relative;width:74%;aspect-ratio:1;margin:1em auto;filter:drop-shadow(0 .55em .62em #000b)}
+.medalCase h2{font:400 1.75em var(--book)}
+.medalCase p{font:400 1.08em var(--book);margin:.35em 0 1.4em;color:#dccbb1}
+.medalCase .medalCard{border:1px solid #c59c5e99;padding:.85em 1.5em;border-radius:3em}
+.medalCase .medalCard:hover{background:#ad85502e}
+@media(max-width:1050px) and (orientation:portrait),(max-width:760px){
+ .page-nft .albumIndex nav button:nth-child(2){grid-column:span 2}
+ .page-nft .albumIndex nav{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:540px){
+ .page-nft .albumIndex nav{grid-template-columns:repeat(2,1fr)}
+ .page-nft .albumIndex nav button:nth-child(2){grid-column:auto}
+ .page-nft .albumIndex nav button:first-child{grid-column:span 2;justify-content:center}
+}

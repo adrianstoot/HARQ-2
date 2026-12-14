@@ -1,0 +1,45 @@
+.studio .offers{width:88em;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.4em}
+.studio .offers article{animation:deliver .65s backwards}
+.offers article:nth-child(2){animation-delay:.06s}
+.offers article:nth-child(3){animation-delay:.12s}
+.offers article:nth-child(4){animation-delay:.18s}
+@keyframes deliver{from{transform:translateY(1.7em) rotate(-2deg);opacity:0}}
+.studio .offers .seeCard{aspect-ratio: .615;align-items:center;justify-content:center;box-shadow:none;background:none}
+.studio .seeCard .portrait{width:100%;height:auto;max-height:100%;box-shadow:0 12px 22px #0007}
+.studio .offers h3{margin:.65em 0 .1em;color:#e2c792;font:500 1.28em var(--roman)}
+.studio .offers article>small{color:var(--dim);font-size:.98em}
+.offers .ask{margin-top:1em;border-top:1px solid var(--thin);padding-top:.85em;font-size:1.18em}
+.offers .ask .metal{padding:.44em .9em;color:#f8deb3}
+.studio .book{background:linear-gradient(90deg,#2c1e14,#67533b 5%,#1a120c 8%,#584732 87%,#281c12 90%,#1b140e 92%,transparent 92%);box-shadow:none}
+.studio .book:before{display:none}
+.studio .bookmarks{height:60%;top:10%;justify-content:start;gap:1em;z-index:-1}
+.studio .bookmarks button{height:21%;padding-left:8%;text-align:center}
+.studio .albumIndex .albumMarket{width:100%;margin-top:2em}
+.studio .sockets{gap:1.1em 1em}
+.studio .sockets button{display:flex;align-items:center;gap:.45em;justify-content:center}
+.studio .sockets button>span{border:none;font-size:.86em;padding:0}
+.studio .socket{margin:0;flex:0 1 auto;height:calc(100% - 1.4em);width:auto;max-width:100%;aspect-ratio:.68;overflow:hidden;background-color:#100f0ecc}
+.studio .socket .portrait{position:static;width:auto;height:97%;max-width:100%;margin:auto}
+.studio .tokenList .cardArt{height:auto}
+.studio .folio .order .instant{margin:1em auto 1.4em;display:flex;gap:.6em;flex-direction:column;border-block:1px solid var(--thin);padding:1em 0}
+.studio .instant .metal{font-size:.93em}
+.studio .pop-slip{width:min(94vw,38em);overflow-x:hidden;background:radial-gradient(ellipse at 50% 30%,#443423 0%,#191713 60%,#12110f)}
+.studio .receipt{text-align:center;isolation:isolate}
+.receipt .stamp{margin:1.15em auto 2em;position:relative;width:min(22vh,14em);perspective:60em}
+.receipt .stamp:before,.receipt .stamp:after{content:'';position:absolute;inset:2% -25%;border-radius:100%;border:1px solid #cda4688c;animation:sealOut 1.65s both;z-index:-1}
+.receipt .stamp:after{animation-delay:.17s;border-style:dashed}
+.receipt .cardArt{animation:gain 1.38s cubic-bezier(.16,.76,.25,1) both;box-shadow:0 12px 25px #0008,0 0 32px #ffd78350}
+.receipt.sell .cardArt{animation-name:give}
+.receipt .stamp b{position:absolute;display:grid;place-items:center;bottom:-1.3em;left:calc(50% - 1.5em);width:3em;height:3em;border-radius:100%;border:3px double #7a542a;background:linear-gradient(150deg,#fff1bc,#a9763e);color:#322417;animation:stamped .42s .84s backwards;box-shadow:0 .4em 1em #0009}
+.receipt h2,.receipt p,.receipt .total{animation:deliver .7s .3s backwards}
+.receipt .total{display:flex;align-items:center;justify-content:space-between;margin:1.1em 0;padding:1em .1em;border-block:1px solid var(--thin);color:var(--dim)}
+.receipt .total b{color:#74d7ad;font-size:1.23em}
+.receipt .total b.debit{color:#ecc789}
+.studio .receipt .metal{margin:auto;min-width:65%}
+@keyframes gain{0%{opacity:0;transform:translateX(-70%) translateZ(-30em) rotateY(-147deg) rotateZ(-20deg)}72%{opacity:1;transform:translateZ(4em) rotateY(12deg) rotateZ(4deg)}100%{transform:none}}
+@keyframes give{0%{transform:scale(1.22) rotate(-8deg)}50%{transform:translateX(65%) rotateY(92deg) scale(.8)}100%{transform:rotate(7deg) scale(.92);filter:saturate(.38)}}
+@keyframes stamped{from{opacity:0;transform:scale(3) rotate(30deg)}}
+@keyframes sealOut{0%,32%{opacity:0;transform:scale(.3)}56%{opacity:1}100%{opacity:0;transform:scale(1.7) rotate(45deg)}}
+.pop-open .packPreview,.pop-list .order>.foilCard{animation:deliver .7s}
+@media(max-width:760px){.studio .offers{grid-template-columns:repeat(2,minmax(0,1fr));width:42em;gap:1.6em}.studio .offers h3{font-size:1.1em}.offers .ask{font-size:1em;flex-wrap:wrap}.studio .offers .ask .metal{width:100%}.studio .sockets button>span{font-size:1em}.studio .albumIndex .albumMarket{margin-top:.7em}}
+@media(max-width:540px){.studio .book{background:none}.studio .sockets button>span{font-size:1.15em}.studio .socket{height:calc(100% - 2em)}}
