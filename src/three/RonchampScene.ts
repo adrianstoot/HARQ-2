@@ -52,6 +52,9 @@ export class RonchampScene {
   private hour=12;
   private indoor=false;
   private timer=0;
+  private fullResolution=Promise.resolve();
+  private settleAt=0;
+  private stillRatio=1;
   onFrame=()=>{};
   constructor(private host:HTMLElement,private pick:(id:string|null)=>void){
     this.scene.background=new T.Color(0x171716);
@@ -89,11 +92,16 @@ export class RonchampScene {
       binary('chapel',[Float32Array,Uint32Array],signal),binary('door',[Float32Array,Uint32Array],signal),
       binary('field',[Float32Array,Uint8Array,Uint8Array],signal),binary('crown',[Float32Array,Uint32Array],signal)
     ]);
+    const progressive=['light','detail','stone','shade','gravel','grass','turf'];
+    const bitmap=async(file:string)=>{
+      const res=await fetch(path+file,{signal});
+      if(!res.ok)throw Error(file+' '+res.status);
+      return createImageBitmap(await res.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'});
+    };
     const [[main,door,field,crown]]=await Promise.all([geometry,
       ...images.map(async name=>{
         const file=name+(name==='border'?'.png':name==='forest'?'.webp':'.jpg');
-        const res=await fetch(path+file,{signal});
-        const bmp=await createImageBitmap(await res.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'});
+        const bmp=await bitmap((progressive.includes(name)?'preview/':'')+file);
         if(signal.aborted){bmp.close();return}
         const t=new T.Texture(bmp);
         t.flipY=false;t.anisotropy=Math.min(8,this.renderer.capabilities.getMaxAnisotropy());
@@ -179,13 +187,29 @@ export class RonchampScene {
     };
     this.hinge.rotation.y=-1.55;
     this.setSunHour(12);this.renderer.setAnimationLoop(this.frame);step();
+    const upgrade=async()=>{
+      while(progressive.length&&!signal.aborted){
+        const name=progressive.shift()!;
+        try {
+          const bmp=await bitmap(name+'.jpg');
+          if(signal.aborted){bmp.close();return}
+          const t=this.u[name].value as T.Texture;
+          t.dispose();
+          (t.image as ImageBitmap).close();
+          t.image=bmp;t.needsUpdate=true;
+          this.invalidate();
+        } catch(error){if(!signal.aborted)console.warn(name,error)}
+      }
+    };
+    this.fullResolution=Promise.all([upgrade(),upgrade()]).then(()=>{});
   }
   private index(x:number,y:number){return x< -20||x>30||Math.abs(y)>25?-1:Math.round((x+20)*25)+1251*Math.round((y+25)*25)}
   height(x:number,z:number){return (stairLevel(x,-z)??(this.floor[this.index(x,-z)]??410)*.001)+1.68}
   private resize(){
     const w=this.host.clientWidth||1,h=this.host.clientHeight||1;
     this.camera.aspect=w/h;this.camera.updateProjectionMatrix();
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio*1.35,2,Math.sqrt(4e6/(w*h))));
+    this.stillRatio=Math.min(window.devicePixelRatio*1.35,2,Math.sqrt(4e6/(w*h)));
+    this.renderer.setPixelRatio(this.stillRatio);
     this.renderer.setSize(w,h);this.invalidate();
   }
   invalidate=()=>{this.dirty=true};
@@ -208,7 +232,13 @@ export class RonchampScene {
       this.u.eye.value=T.MathUtils.damp(this.u.eye.value,eye,4,dt);
       this.dirty=true;
     }
+    if(this.dirty)this.settleAt=now+160;
+    if(this.settleAt&&now>=this.settleAt){this.settleAt=0;this.dirty=true}
     if(!this.dirty&&(!this.outside.visible||now-this.timer<(inside?200:83)))return;
+    const w=this.host.clientWidth,h=this.host.clientHeight;
+    if(!w||!h)return;
+    const ratio=this.settleAt?Math.min(this.stillRatio,Math.sqrt(1400000/(w*h))):this.stillRatio;
+    if(Math.abs(this.renderer.getPixelRatio()-ratio)>.01)this.renderer.setDrawingBufferSize(w,h,ratio);
     this.timer=now;this.dirty=false;
     this.u.localEye.value.set(p.x,-p.z,p.y);
     this.u.time.value=now/1000;this.u.ev.value=this.exposure*2**(1.48*this.u.eye.value);
@@ -237,6 +267,8 @@ export class RonchampScene {
     this.groups.forEach(g=>g.traverse(m=>{if(m instanceof T.Mesh)m.material.uniforms.selected.value=Number(m.userData.part===id)}));this.invalidate();
   }
   async capture4K(){
+    await this.fullResolution;
+    this.code.signal.throwIfAborted();
     const r=this.renderer,c=this.camera,size=r.getSize(new T.Vector2()),ratio=r.getPixelRatio(),aspect=c.aspect;
     try{
       r.setDrawingBufferSize(3840,2160,1);c.aspect=16/9;c.updateProjectionMatrix();r.render(this.scene,c);

@@ -162,7 +162,7 @@ export class PantheonOptics {
   private finishPass = this.pass(finishShader);
   private resolution = new THREE.Vector2();
 
-  constructor(ultra: boolean) {
+  constructor(private readonly ultra: boolean) {
     this.beauty = new THREE.WebGLRenderTarget(1, 1, {
       type: THREE.HalfFloatType, samples: ultra ? 2 : 0, depthTexture: new THREE.DepthTexture(1, 1),
     });
@@ -173,6 +173,12 @@ export class PantheonOptics {
   render(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera,
     sun: THREE.DirectionalLight, inside: boolean, beam: boolean, quality: boolean, sky=false) {
     const { x, y } = renderer.getDrawingBufferSize(this.resolution);
+    // Resolve multisampling only for the final still and the exported frame.
+    const samples = quality && this.ultra ? 2 : 0;
+    if (this.beauty.samples !== samples) {
+      this.beauty.dispose();
+      this.beauty.samples = samples;
+    }
     this.beauty.setSize(x, y);
     this.contact.setSize(x, y);
     try {

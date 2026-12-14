@@ -89,6 +89,7 @@ export class PantheonScene {
   private lastPick = 0;
   private motionEnd = 0;
   private firstFrame = true;
+  private interiorRequested = false;
 
   private root = new THREE.Group();
   private layers: Record<PantheonLayerKey, THREE.Group> = {} as Record<PantheonLayerKey, THREE.Group>;
@@ -225,9 +226,11 @@ export class PantheonScene {
     this.scene.add(this.porticoFillLight);
 
     this.textures = createPantheonTextureLibrary((done,n)=>{if(!this.disposed)opts.onProgress?.(done,n)});
-    Promise.all([this.skyReady, this.textures.ready]).then(() => {
+    Promise.all([this.skyReady, this.textures.ready]).then(async () => {
+      if (!this.disposed) await this.preparePrograms().catch(error=>console.warn('Pantheon shader warmup',error));
       if (!this.disposed) {
         this.ready = true;
+        this.motionEnd = performance.now() + 180;
         this.relight();
       }
     });
@@ -974,6 +977,23 @@ export class PantheonScene {
     this.renderer.shadowMap.needsUpdate = true;
   }
 
+  // Submit the material variants together before the first draw. Poll only
+  // while mounted, so navigating away during compilation is safe.
+  private async preparePrograms() {
+    const r=this.renderer, gl=r.getContext();
+    const parallel=gl.getExtension('KHR_parallel_shader_compile');
+    if(!parallel)return;
+    try {
+      if(this.optics)r.setRenderTarget(this.reflection);
+      r.compile(this.scene,this.camera);
+    } finally { r.setRenderTarget(null); }
+    const deadline=performance.now()+5000;
+    while(!this.disposed && performance.now()<deadline && r.info.programs?.some(p=>
+      !gl.getProgramParameter(p.program,parallel.COMPLETION_STATUS_KHR))) {
+      await new Promise(resolve=>setTimeout(resolve,32));
+    }
+  }
+
   // Below the roof, the bronze door is the only opening onto the
   // rotunda. Reject only bounds lying entirely beyond a portal plane.
   // Leave the actual layer settings intact for cuts, exports and picking.
@@ -1081,7 +1101,8 @@ export class PantheonScene {
     const w = this.container.clientWidth, h = this.container.clientHeight;
     if (w < 1 || h < 1) return;
     const ultra = this.opts.quality === 'ultra' && this.optics;
-    const ratio = this.optics && !this.motionEnd && !this.growth && !this.tween
+    const moving = !!(this.motionEnd || this.growth || this.tween || this.visit.moving);
+    const ratio = moving ? Math.min(window.devicePixelRatio, 1.35, Math.sqrt(1400000/(w*h))) : this.optics
       ? Math.min(ultra?2:1.85, Math.sqrt((ultra ? 5800000 : 1500000) / (w * h)), 4096 / w, 4096 / h)
       : Math.min(window.devicePixelRatio, 1.35);
     if (Math.abs(ratio - this.renderer.getPixelRatio()) > .01) {
@@ -1089,13 +1110,21 @@ export class PantheonScene {
     }
     this.renderer.info.autoReset=false;
     this.renderer.info.reset();
-    this.renderView(!this.motionEnd && !this.growth);
+    this.renderView(!moving);
+    const eye = this.camera.position;
+    if (!this.interiorRequested && (this.inside || this.sectionOn || this.walking || this.planCut ||
+        this.assembly !== null || Math.hypot(eye.x,eye.z)<33 || !this.layers.drumWalls.visible ||
+        !this.layers.domeShell.visible || this.layers.domeShell.position.y!==0)) {
+      this.interiorRequested = true;
+      void this.textures.refine(true).then(()=>{if(!this.disposed)this.dirty=true});
+    }
     const {calls,triangles}=this.renderer.info.render;
     this.renderer.domElement.dataset.render=JSON.stringify({calls,triangles,...this.renderer.info.memory});
     this.markers.update(this.camera,this.inside,this.sectionOn,!!this.tween || !!this.detail,w,h);
     if(this.dimsGroup.visible)this.labelRenderer.render(this.scene, this.camera);
     if (this.firstFrame) {
       this.firstFrame = false;
+      void this.textures.refine(false).then(()=>{if(!this.disposed)this.dirty=true});
       this.renderer.domElement.dataset.studioReady='true';
       this.opts.onReady?.();
     }
@@ -1302,7 +1331,7 @@ export class PantheonScene {
   }
 
   public async capture4K(): Promise<Blob> {
-    await Promise.all([this.skyReady, this.textures.ready]);
+    await Promise.all([this.skyReady, this.textures.refine(true)]);
     if (this.disposed) throw new Error('View closed');
     if (this.tween) {
       this.camera.position.copy(this.tween.to);

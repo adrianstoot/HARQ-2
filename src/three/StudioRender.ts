@@ -206,6 +206,7 @@ export class StudioRender {
       const budget = settled ? 1850000 : 820000;
       ratio = Math.max(ratio, Math.min(settled ? 2 : 1.4, Math.sqrt(budget / (w*h))));
     }
+    if(!settled) ratio=Math.min(ratio, Math.sqrt(1400000/(w*h)));
     if(Math.abs(ratio-renderer.getPixelRatio())>.01) renderer.setDrawingBufferSize(w,h,ratio);
     this.paint(!this.moving);
     if(this.first) {

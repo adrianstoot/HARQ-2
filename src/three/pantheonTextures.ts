@@ -35,6 +35,7 @@ export interface PantheonTextureLibrary {
   patina: THREE.Texture;
   weather: THREE.Texture;
   ready: Promise<void>;
+  refine: (interior: boolean) => Promise<void>;
   friezeInscription: THREE.CanvasTexture;
   concreteStratigraphy: THREE.CanvasTexture;
   dispose: () => void;
@@ -390,12 +391,56 @@ export function createPantheonTextureLibrary(progress?:(done:number,total:number
   const ready = new Promise<void>(resolve => { manager.onLoad = resolve; });
   const loader = new THREE.TextureLoader(manager);
   const loaded = new Map<string, THREE.Texture>();
+  const outside = new Set(['red_brick_plaster_patch_02','church_bricks_03','marble_cliff_05',
+    'marble_rock_02','grey_plaster_02','old_sandstone_02','plaster_grey_04','rough_plaster_03']);
+  const active = new Set<HTMLImageElement>();
+  let disposed = false;
+  // Keep the same texture sources for materials cloned during model assembly.
+  async function upgrade(interior: boolean) {
+    await ready;
+    const queue = [...loaded.values()].filter(t=>t.name!=='hodegetria' && outside.has(t.name)!==interior);
+    async function worker() {
+      while (!disposed && queue.length) {
+        const t = queue.shift()!;
+        const image = new Image();
+        active.add(image);
+        try {
+          image.src = 'assets/pantheon/'+t.name+'.jpg';
+          await image.decode();
+          if (disposed) return;
+          // WebGL allocates immutable storage at the preview dimensions.
+          t.dispose();
+          t.image = image;
+          fit(t, t.name);
+          t.needsUpdate = true;
+        } catch (error) {
+          if(!disposed) console.warn('Pantheon texture',t.name,error);
+        } finally { active.delete(image); }
+      }
+    }
+    await Promise.all([worker(),worker()]);
+  }
+  let exteriorTask: Promise<void> | undefined, interiorTask: Promise<void> | undefined;
+  async function refine(interior:boolean) {
+    const exterior = exteriorTask ??= upgrade(false);
+    if(interior) await (interiorTask ??= upgrade(true));
+    await exterior;
+  }
   function photo(name: string, x = 1, y = 1) {
     const key = name + '/' + x + '/' + y;
     const existing = loaded.get(key);
     if (existing) return existing;
-    const url='assets/pantheon/' + name + (name==='hodegetria'?'.png':'.jpg');
-    const map=loader.load(url,t=>{
+    const url='assets/pantheon/' + (name==='hodegetria'?'hodegetria.png':'preview/'+name+'.jpg');
+    const map=loader.load(url,t=>fit(t,name));
+    map.name = name;
+    map.wrapS = map.wrapT = THREE.RepeatWrapping;
+    map.repeat.set(x, y);
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.anisotropy = name.startsWith('Marble') ? 16 : 8;
+    loaded.set(key, map);
+    return map;
+  }
+  function fit(t: THREE.Texture, name: string) {
       // Avoid oversized GPU allocations from full-resolution archival plates.
       // Keep the gallery sources untouched and limit only the GPU mip chain.
       const source=t.image as HTMLImageElement;
@@ -409,14 +454,6 @@ export function createPantheonTextureLibrary(progress?:(done:number,total:number
       ctx.imageSmoothingQuality='high';
       ctx.drawImage(source,0,0,surface.width,surface.height);
       t.image=surface;
-    });
-    map.name = name;
-    map.wrapS = map.wrapT = THREE.RepeatWrapping;
-    map.repeat.set(x, y);
-    map.colorSpace = THREE.SRGBColorSpace;
-    map.anisotropy = name.startsWith('Marble') ? 16 : 8;
-    loaded.set(key, map);
-    return map;
   }
   function stone(map: THREE.Texture, dark?: number, light?: number, power = 1): PBRTextureSet {
     const set: PBRTextureSet = { map, bumpMap: map };
@@ -465,8 +502,10 @@ export function createPantheonTextureLibrary(progress?:(done:number,total:number
   const patina = photo('plaster_grey_04');
   const weather = photo('rough_plaster_03');
   return {
-    ...sets, artwork, portraits, patina, weather, ready, friezeInscription, concreteStratigraphy,
+    ...sets, artwork, portraits, patina, weather, ready, refine, friezeInscription, concreteStratigraphy,
     dispose: () => {
+      disposed = true;
+      active.forEach(image=>image.removeAttribute('src'));
       const maps = new Set([friezeInscription, concreteStratigraphy, ...loaded.values()]);
       for (const set of Object.values(sets)) {
         maps.add(set.map);

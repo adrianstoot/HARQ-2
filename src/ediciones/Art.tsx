@@ -141,7 +141,7 @@ export function Signature() {
   const id = useId();
   return <svg className="houseMark" viewBox="0 0 154 62" aria-hidden="true">
     <mask id={id} style={{maskType:'luminance'}}>
-      <image width="154" height="62" href="/assets/ediciones/firma.jpg" style={{filter:'contrast(1.48) brightness(1.25)'}}/>
+      <image width="154" height="62" href="assets/ediciones/firma.jpg" style={{filter:'contrast(1.48) brightness(1.25)'}}/>
     </mask>
     <rect width="154" height="62" fill="currentColor" mask={'url(#'+id+')'}/>
   </svg>
